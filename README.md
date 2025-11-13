@@ -7,5 +7,5 @@ _work in progress_
 ## Set up
 
 ```bash
-pimp clone module pimp://gtk
+pimp clone module gtk
 ```
