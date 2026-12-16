@@ -1,5 +1,8 @@
 # yaml-language-server: $schema=../../.json_schemas/module.json
 
+# Linux only: GTK themes in ~/.themes and gsettings exist on Linux desktops.
+os:
+-   linux
 on_events:
     module_install:
     -   action: link
@@ -17,8 +20,12 @@ on_events:
         template: gtk-3.20/gtk.css.j2
     -   action: file
         target: ~/.themes/FlatColor/gtk-4.0/gtk.css
-        template: gtk-4.0/gtk.css.j2
+        template: gtk-3.20/gtk.css.j2
+    -   action: file
+        target: "{{CONFIG_DIR}}/gtk-4.0/pimp.css"
+        template: libadwaita/pimp.css.j2
+    -   action: python
+        py_file_path: publish.py
+        function_name: publish
     -   action: shell
-        command: gsettings set org.gnome.desktop.interface gtk-theme ''
-    -   action: shell
-        command: gsettings set org.gnome.desktop.interface gtk-theme 'FlatColor'
+        command: gsettings set org.gnome.desktop.interface color-scheme {{ 'prefer-dark' if 'dark' in mode else 'prefer-light' }}

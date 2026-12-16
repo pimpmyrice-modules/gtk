@@ -1,0 +1,33 @@
+{#- libadwaita 1.6 and later read the CSS variables, older versions the named colors. -#}
+{%- set colors = {
+    "window-bg": normal.bg,
+    "window-fg": normal.fg,
+    "view-bg": panel.bg,
+    "view-fg": panel.fg,
+    "headerbar-bg": panel.bg,
+    "headerbar-fg": panel.fg,
+    "headerbar-backdrop": panel.bg,
+    "sidebar-bg": panel.bg,
+    "sidebar-fg": panel.fg,
+    "sidebar-backdrop": panel.bg,
+    "card-bg": normal.fg.adjusted(alpha=8),
+    "card-fg": normal.fg,
+    "dialog-bg": dialog.bg,
+    "dialog-fg": dialog.fg,
+    "popover-bg": dialog.bg,
+    "popover-fg": dialog.fg,
+    "accent-bg": accent.bg,
+    "accent-fg": accent.fg,
+    "accent": accent.bg,
+    "destructive-bg": destructive.bg,
+    "destructive-fg": destructive.fg,
+    "destructive": destructive.bg,
+} -%}
+:root {
+{%- for name, color in colors.items() %}
+    --{{ name }}-color: {{ color.rgba }};
+{%- endfor %}
+}
+{% for name, color in colors.items() %}
+@define-color {{ name | replace("-", "_") }}_color {{ color.rgba }};
+{%- endfor %}

@@ -1,25 +1,25 @@
 #modded Numix gtkrc
 
-gtk-color-scheme = "bg_color:{{panel.bg}}
-color0:{{normal.bg}}
-color1:{{secondary.bg}}
-color2:{{primary.bg}}
-color3:{{term.color3}}
-color4:{{term.color4}}
-color5:{{term.color5}}
-color6:{{term.color6}}
-color7:{{term.color7}}
-color8:{{term.color8}}
-color9:{{term.color9}}
-color10:{{term.color10}}
-color11:{{term.color11}}
-color12:{{term.color12}}
-color13:{{term.color13}}
-color14:{{term.color14}}
-color15:{{term.color15}}
+gtk-color-scheme = "bg_color:{{panel.bg.hex}}
+color0:{{normal.bg.hex}}
+color1:{{secondary.bg.hex}}
+color2:{{primary.bg.hex}}
+color3:{{term.color3.hex}}
+color4:{{term.color4.hex}}
+color5:{{term.color5.hex}}
+color6:{{term.color6.hex}}
+color7:{{term.color7.hex}}
+color8:{{term.color8.hex}}
+color9:{{term.color9.hex}}
+color10:{{term.color10.hex}}
+color11:{{term.color11.hex}}
+color12:{{term.color12.hex}}
+color13:{{term.color13.hex}}
+color14:{{term.color14.hex}}
+color15:{{term.color15.hex}}
 text_color:#c9c9c9
-selected_bg_color:{{primary.bg}}
-selected_fg_color:{{primary.fg}}
+selected_bg_color:{{primary.bg.hex}}
+selected_fg_color:{{primary.fg.hex}}
 tooltip_bg_color:#0f0504
 tooltip_fg_color:#c9c9c9
 titlebar_bg_color:#0f0504
@@ -28,6 +28,8 @@ menu_bg_color:#0f0504
 menu_fg_color:#c9c9c9
 link_color:#8c9aac"
 gtk-auto-mnemonics	= 1
+
+gtk-font-name = "{{font.normal.family}} {{font.normal.style}} {{font.normal.size}}"
 
 # Default Style
 # DO --NOT-- CHANGE ACTIVE

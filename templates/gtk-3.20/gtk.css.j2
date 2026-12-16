@@ -26,33 +26,33 @@
 @import url("widgets/selection-mode.css");
 
 /* Default color scheme */
-@define-color color0 {{term.color0}};
-@define-color color1 {{term.color1}};
-@define-color color2 {{term.color2}};
-@define-color color3 {{term.color3}};
-@define-color color4 {{term.color4}};
-@define-color color5 {{term.color5}};
-@define-color color6 {{term.color6}};
-@define-color color7 {{term.color7}};
-@define-color color8 {{term.color8}};
-@define-color color9 {{term.color9}};
-@define-color color10 {{term.color10}};
-@define-color color11 {{term.color11}};
-@define-color color12 {{term.color12}};
-@define-color color13 {{term.color13}};
-@define-color color14 {{term.color14}};
-@define-color color15 {{term.color15}};
-@define-color selected_bg_color {{accent.bg}};
-@define-color selected_fg_color {{accent.fg}};
-@define-color button_bg_color {{primary.bg}};
-@define-color button_fg_color {{primary.fg}};
-@define-color tooltip_bg_color {{panel.bg}};
-@define-color tooltip_fg_color {{panel.fg}};
-@define-color bg_color {{normal.bg}};
-@define-color fg_color {{normal.fg}};
-@define-color base_color {{panel.bg}};
-@define-color text_color {{panel.fg}};
-@define-color text_color_disabled {{panel.fg.alt}};
+@define-color color0 {{term.color0.rgba}};
+@define-color color1 {{term.color1.rgba}};
+@define-color color2 {{term.color2.rgba}};
+@define-color color3 {{term.color3.rgba}};
+@define-color color4 {{term.color4.rgba}};
+@define-color color5 {{term.color5.rgba}};
+@define-color color6 {{term.color6.rgba}};
+@define-color color7 {{term.color7.rgba}};
+@define-color color8 {{term.color8.rgba}};
+@define-color color9 {{term.color9.rgba}};
+@define-color color10 {{term.color10.rgba}};
+@define-color color11 {{term.color11.rgba}};
+@define-color color12 {{term.color12.rgba}};
+@define-color color13 {{term.color13.rgba}};
+@define-color color14 {{term.color14.rgba}};
+@define-color color15 {{term.color15.rgba}};
+@define-color selected_bg_color {{accent.bg.rgba}};
+@define-color selected_fg_color {{accent.fg.rgba}};
+@define-color button_bg_color {{primary.bg.rgba}};
+@define-color button_fg_color {{primary.fg.rgba}};
+@define-color tooltip_bg_color {{panel.bg.rgba}};
+@define-color tooltip_fg_color {{panel.fg.rgba}};
+@define-color bg_color {{panel.bg.rgba}};
+@define-color fg_color {{panel.fg.rgba}};
+@define-color base_color {{normal.bg.rgba}};
+@define-color text_color {{normal.fg.rgba}};
+@define-color text_color_disabled {{panel.fg.adjusted(alpha=50).rgba}};
 
 /* colormap actually used by the theme, to be overridden in other css files */
 @define-color theme_bg_color @bg_color;
@@ -74,17 +74,17 @@
 @define-color warning_bg_color @bg_color;
 @define-color question_fg_color @text_color;
 @define-color question_bg_color @theme_selected_bg_color;
-@define-color error_fg_color @text_color;
-@define-color error_bg_color #f52400;
+@define-color error_fg_color {{destructive.fg.rgba}};
+@define-color error_bg_color {{destructive.bg.rgba}};
 @define-color link_color mix (@theme_selected_bg_color, black, 0.15);
 @define-color success_color #53a93f;
 @define-color warning_color #f57900;
-@define-color error_color #f52400;
+@define-color error_color {{destructive.bg.rgba}};
 
 /* widget colors*/
 @define-color border_color shade(@theme_selected_bg_color, 0.2);
 @define-color button_normal_color shade(@button_bg_color, 1.20);
-@define-color button_inactive_fg_color @button_fg_color;
+@define-color button_inactive_fg_color {{muted.bg.rgba}};
 @define-color button_info_color @button_bg_color;
 @define-color button_default_active_color @button_bg_color;
 @define-color entry_border_color shade(@theme_base_color, 0.9);
@@ -99,9 +99,9 @@
 
 
 /* osd */
-@define-color osd_separator #49525B;
-@define-color osd_fg #ABB4BD;
-@define-color osd_bg #434A54;
+@define-color osd_separator {{border.inactive.rgba}};
+@define-color osd_fg {{panel.bg.rgba}};
+@define-color osd_bg {{panel.fg.rgba}};
 
 /* window manager colors */
 @define-color wm_bg @theme_bg_color;
@@ -114,4 +114,5 @@
 * {
     font-family: "{{font.normal.family}}", sans-serif;
     font-size: {{font.normal.size}}px;
+    font-weight: {{font.normal.weight}};
 }
