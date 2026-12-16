@@ -17,7 +17,7 @@ On every theme apply the module:
 - links a new `~/.themes/FlatColor-pimp-<id>` to `FlatColor`, sets it as the GTK theme with `gsettings`, and removes the older links
 - sets `org.gnome.desktop.interface color-scheme` to `prefer-dark` when the mode name contains `dark`, and to `prefer-light` otherwise
 
-GTK 3 apps keep a theme's CSS for as long as they run, so setting the same theme name again would not recolor them. The new name makes running apps load the new colors.
+GTK 3 apps keep a theme's CSS for as long as they run, so setting the same theme name again would not recolor them. The new name makes running apps load the new colors. The module sets the theme only through `gsettings`, so on X11 without a settings daemon, running GTK 3 apps keep their colors until they restart.
 
 libadwaita apps ignore the GTK theme. To color them, add this line to `~/.config/gtk-4.0/gtk.css`, creating the file if needed:
 
